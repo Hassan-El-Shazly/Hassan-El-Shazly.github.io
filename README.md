@@ -1,6 +1,6 @@
 # My Portfolio
 
-My personal portfolio website. I'm a Computer Science student at Modern Academy (Cairo) learning front-end development, and this site collects the practice projects I build while learning.
+My personal portfolio website. I'm a Computer Science student at Modern Academy (Cairo) building front-end projects, and this site collects them.
 
 **Live site:** https://hassan-el-shazly.github.io/
 
