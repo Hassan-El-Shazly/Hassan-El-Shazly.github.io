@@ -132,8 +132,12 @@ html[data-theme='dark'] .icon-moon, html[data-theme='light'] .icon-sun { display
 
 /* ----- Responsive ----- */
 @media (max-width: 860px) {
-  .hero { grid-template-columns: 1fr; gap: 22px; padding-top: 14px; padding-bottom: 40px; }
-  .portrait { order: -1; width: min(52%, 190px); justify-self: start; }
+  .hero { grid-template-columns: 1fr; gap: 14px; padding-top: 18px; padding-bottom: 36px; }
+  .portrait-frame { box-shadow: none; border-width: 2px; }
+  .hero h1 { font-size: clamp(2.4rem, 11vw, 3.2rem); margin: 0 0 6px; }
+  .lead { margin-top: 12px; }
+  .hero-buttons { margin-top: 22px; }
+  .portrait { order: -1; width: 124px; justify-self: start; }
   .about { grid-template-columns: 1fr; }
 }
 @media (max-width: 760px) {
