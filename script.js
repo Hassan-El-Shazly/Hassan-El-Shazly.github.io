@@ -1,40 +1,34 @@
-// ===== Portfolio - JavaScript touches =====
+// Portfolio - JavaScript touches
 // 1. Dark / light theme toggle, saved in localStorage
 // 2. Mobile menu toggle
 // 3. Reveal sections on scroll (IntersectionObserver)
 
 // ----- 1. Theme toggle -----
 // The chosen theme is saved so the page remembers it on the next visit.
-const themeToggle = document.getElementById('theme-toggle');
 const root = document.documentElement;
+const themeToggle = document.getElementById('theme-toggle');
 
-const savedTheme = localStorage.getItem('theme') || 'dark';
-setTheme(savedTheme);
+root.dataset.theme = localStorage.getItem('theme') || 'dark';
 
 themeToggle.addEventListener('click', () => {
   const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
-  setTheme(next);
+  root.dataset.theme = next;
   localStorage.setItem('theme', next);
 });
-
-function setTheme(theme) {
-  root.dataset.theme = theme;
-  themeToggle.textContent = theme === 'dark' ? '☀️' : '🌙';
-}
 
 // ----- 2. Mobile menu -----
 const menuToggle = document.getElementById('menu-toggle');
 const navLinks = document.getElementById('nav-links');
 
 menuToggle.addEventListener('click', () => {
-  navLinks.classList.toggle('open');
-  menuToggle.textContent = navLinks.classList.contains('open') ? '✕' : '☰';
+  const open = navLinks.classList.toggle('open');
+  menuToggle.setAttribute('aria-expanded', open);
 });
 
 navLinks.querySelectorAll('a').forEach((link) => {
   link.addEventListener('click', () => {
     navLinks.classList.remove('open');
-    menuToggle.textContent = '☰';
+    menuToggle.setAttribute('aria-expanded', false);
   });
 });
 
@@ -48,7 +42,7 @@ const observer = new IntersectionObserver(
       }
     });
   },
-  { threshold: 0.15 }
+  { threshold: 0.12 }
 );
 
 document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
