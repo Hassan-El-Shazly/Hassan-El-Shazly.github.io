@@ -26,7 +26,8 @@
   <meta name="twitter:image" content="https://hassan-el-shazly.github.io/og-image.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;700&display=swap" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;700&display=swap" /></noscript>
   <link rel="stylesheet" href="style.css" />
   <!-- Runs before the page paints: applies the saved theme (no flash of the wrong one)
        and marks the page as having JavaScript, so the scroll effect only hides content when it can show it again. -->
@@ -80,7 +81,7 @@
 
     <div class="portrait">
       <div class="portrait-frame">
-        <img src="img/hassan.jpg" alt="Portrait of Hassan El Shazly in a black blazer, smiling" width="800" height="800" />
+        <img src="img/hassan.jpg" alt="Portrait of Hassan El Shazly in a black blazer, smiling" width="800" height="800" fetchpriority="high" />
       </div>
     </div>
   </section>
