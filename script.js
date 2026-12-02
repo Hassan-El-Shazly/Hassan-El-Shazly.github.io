@@ -8,20 +8,28 @@
 const html = document.documentElement;
 const themeButton = document.getElementById('theme-toggle');
 
+// The theme a click would switch to.
+function otherTheme() {
+  return html.dataset.theme === 'dark' ? 'light' : 'dark';
+}
+
 // The button label says where a click takes you, so screen reader users hear the same thing as sighted users.
 function setThemeLabel() {
-  const nextTheme = html.dataset.theme === 'dark' ? 'light' : 'dark';
-  themeButton.setAttribute('aria-label', `Switch to ${nextTheme} theme`);
+  themeButton.setAttribute('aria-label', `Switch to ${otherTheme()} theme`);
 }
 
 setThemeLabel();
 
 themeButton.addEventListener('click', () => {
-  const nextTheme = html.dataset.theme === 'dark' ? 'light' : 'dark';
+  const nextTheme = otherTheme();
   html.dataset.theme = nextTheme;
   setThemeLabel();
   // Saving can fail in private mode; the theme still changes for this visit.
-  try { localStorage.setItem('theme', nextTheme); } catch (e) {}
+  try {
+    localStorage.setItem('theme', nextTheme);
+  } catch (error) {
+    // Not saved: the theme still changed for this visit.
+  }
 });
 
 // ----- 2. Mobile menu -----
